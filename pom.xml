@@ -21,7 +21,7 @@
 
     <ciManagement>
         <system>jenkins</system>
-        <url>http://ci.codemc.org/job/BentoBoxWorld/job/MagicCobblestoneGenerator</url>
+        <url>https://ci.codemc.io/job/BentoBoxWorld/job/MagicCobblestoneGenerator</url>
     </ciManagement>
 
     <issueManagement>
@@ -93,7 +93,7 @@
     <distributionManagement>
         <repository>
             <id>bentoboxworld</id>
-            <url>https://repo.codemc.org/repository/bentoboxworld/</url>
+            <url>https://repo.codemc.io/repository/bentoboxworld/</url>
         </repository>
     </distributionManagement>
 
@@ -111,7 +111,7 @@
         </repository>
         <repository>
             <id>bentoboxworld</id>
-            <url>https://repo.codemc.org/repository/bentoboxworld/</url>
+            <url>https://repo.codemc.io/repository/bentoboxworld/</url>
         </repository>
         <!-- BentoBox snapshots (Gradle publishes here, note .io vs .org) -->
         <repository>
@@ -122,11 +122,11 @@
         </repository>
         <repository>
             <id>codemc-repo</id>
-            <url>https://repo.codemc.org/repository/maven-public/</url>
+            <url>https://repo.codemc.io/repository/maven-public/</url>
         </repository>
         <repository>
             <id>codemc</id>
-            <url>https://repo.codemc.org/repository/maven-snapshots/</url>
+            <url>https://repo.codemc.io/repository/maven-snapshots/</url>
         </repository>
         <!-- Vault Repo & MockBukkit snapshots -->
         <repository>

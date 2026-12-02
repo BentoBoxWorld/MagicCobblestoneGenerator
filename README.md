@@ -4,7 +4,7 @@
 [![Servers](https://download.bentobox.world/badge/MagicCobblestoneGenerator/servers.svg)](https://download.bentobox.world/) [![Downloads](https://download.bentobox.world/badge/MagicCobblestoneGenerator/downloads.svg)](https://download.bentobox.world/) [![Minecraft](https://download.bentobox.world/badge/MagicCobblestoneGenerator/mc.svg)](https://download.bentobox.world/)
 
 [![Discord](https://img.shields.io/discord/272499714048524288.svg?logo=discord)](https://discord.bentobox.world)
-[![Build Status](https://ci.codemc.org/buildStatus/icon?job=BentoBoxWorld/MagicCobblestoneGenerator)](https://ci.codemc.org/job/BentoBoxWorld/job/MagicCobblestoneGenerator/)
+[![Build Status](https://ci.codemc.io/buildStatus/icon?job=BentoBoxWorld/MagicCobblestoneGenerator)](https://ci.codemc.io/job/BentoBoxWorld/job/MagicCobblestoneGenerator/)
 
 Add-on for BentoBox to provide ability to generate additional block types in cobblestone generators for any BentoBox GameMode. For example, have diamond ore generated, or iron ore. It's magic!  
 
@@ -12,7 +12,7 @@ Add-on for BentoBox to provide ability to generate additional block types in cob
 
 You can download it from [Release tab](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/releases)
 
-Or you can try **nightly builds** where you can check and test new features that will be implemented in next release from [Jenkins Server](https://ci.codemc.org/job/BentoBoxWorld/job/MagicCobblestoneGenerator/lastStableBuild/).
+Or you can try **nightly builds** where you can check and test new features that will be implemented in next release from [Jenkins Server](https://ci.codemc.io/job/BentoBoxWorld/job/MagicCobblestoneGenerator/lastStableBuild/).
 
 If you like this addon but something is missing or is not working as you want, you can always submit an [Issue request](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/issues) or get a support in Discord [BentoBox ![icon](https://avatars2.githubusercontent.com/u/41555324?s=15&v=4)](https://discord.bentobox.world)
 
