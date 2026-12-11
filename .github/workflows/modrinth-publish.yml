@@ -53,6 +53,8 @@ jobs:
             26.1.1
             26.1.2
             26.2
+            26.3
+            26.4
           # Relative path: the action runs in a Docker container where the workspace is
           # mounted at /github/workspace, so an absolute github.workspace path fails.
           files: target/MagicCobblestoneGenerator-${{ github.event.release.tag_name || inputs.tag }}.jar

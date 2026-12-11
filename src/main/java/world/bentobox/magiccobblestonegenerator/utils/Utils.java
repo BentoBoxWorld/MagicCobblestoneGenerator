@@ -46,6 +46,11 @@ import world.bentobox.magiccobblestonegenerator.database.objects.GeneratorTierOb
  */
 public class Utils
 {
+    /**
+     * Key of the Ice Caves biome, added in Minecraft 26.4.
+     */
+    private static final String ICE_CAVES = "ice_caves";
+
 // ---------------------------------------------------------------------
 // Section: Other
 // ---------------------------------------------------------------------
@@ -471,7 +476,8 @@ public class Utils
      * @return {@code true} if I think it is cave biome, {@code false} otherwise.
      */
     public static boolean isCaveBiome(Biome biome) {
-        return biome == Biome.LUSH_CAVES || biome == Biome.DRIPSTONE_CAVES;
+        // Ice Caves (26.4) is matched by key: the Biome.ICE_CAVES field does not exist on older servers.
+        return biome == Biome.LUSH_CAVES || biome == Biome.DRIPSTONE_CAVES || ICE_CAVES.equals(biome.getKey().getKey());
     }
 
 
