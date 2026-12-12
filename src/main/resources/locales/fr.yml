@@ -2,350 +2,431 @@ stone-generator:
   commands:
     admin:
       main:
-        description: Commande d'administration principale du module complémentaire Magic Cobblestone Generator
+        description: "Commande admin de Magic Cobblestone Generator"
       import:
-        description: Commande qui permet d'importer des générateurs magiques dans le module de mode de jeu
-        confirmation: Tu dois confirmer que tu souhaites supprimer les générateurs existants de [mode de jeu] et importer les générateurs du modèle
+        description: "Importe les générateurs magiques"
+        confirmation: "Ça va supprimer les générateurs existants de [gamemode] et importer les nouveaux générateurs depuis le fichier modèle. Confirme, s'il te plaît."
       why:
         parameters: "<joueur>"
-        description: basculer les messages de débogage sur le générateur Magic Cobblestone.
-      database:
-        description: Base de données principale
-      import-database:
-        parameters: "<file>"
-        description: importe le fichier de base de données des générateurs magiques
-        confirmation: Cela permettra de supprimer les générateurs existants pour le [gamemode] et d'importer les générateurs du fichier base de données - veuillez confirmer
-      export:
-        parameters: "<file>"
-        description: Exporter la base de données du générateur magique a partir du mode jeu dans un fichier
+        description: "active/désactive les messages de débogage de Magic Cobblestone Generator"
       reset:
-        parameters: "<player>"
+        parameters: "<joueur>"
         description: "réinitialise les données de générateurs de l'île d'un joueur"
-        confirmation: "Cela réinitialisera les données de générateurs de [player] (générateurs débloqués, achetés et actifs) - merci de confirmer"
+        confirmation: "Ça va réinitialiser les données de générateurs de [player] (générateurs débloqués, achetés et actifs). Confirme, s'il te plaît."
+      database:
+        description: "Commande principale de la base de données"
+      import-database:
+        parameters: "<fichier>"
+        description: "importe un fichier de base de données des générateurs magiques"
+        confirmation: "Ça va supprimer les générateurs existants de [gamemode] et importer les générateurs du fichier de base de données. Confirme, s'il te plaît."
+      export:
+        parameters: "<fichier>"
+        description: "Exporte la base de données des générateurs magiques du mode de jeu dans un fichier"
     player:
       main:
-        description: Commande du joueur principal qui ouvre l'interface graphique avec la sélection du générateur
+        description: "ouvre le menu de sélection des générateurs"
       view:
-        description: Commande Player qui ouvre l'interface graphique avec des informations détaillées sur le générateur demandé
-        parameters: "<generator_id> - id du générateur"
+        description: "ouvre le menu de détails d'un générateur"
+        parameters: "<id-générateur>"
       buy:
-        description: Achète le générateur souhaité
-        parameters: "<generator-id>"
+        description: "Achète le générateur demandé"
+        parameters: "<id-générateur>"
       activate:
-        description: Activer/désactiver le générateur demandé
-        parameters: "<generator-id> <true/false>"
+        description: "Active/désactive le générateur demandé"
+        parameters: "<id-générateur> <true/false>"
   gui:
     titles:
-      player-panel: "<black><bold>Générateur</bold></black>"
+      player-panel: "<black><bold>Générateurs</bold></black>"
       view-generator: "<black><bold>[generator]</bold></black>"
-      admin-panel: "<black><bold>Menu Administrateur</bold></black>"
-      select-biome: "<black><bold>Sélectionnez Biomes</bold></black>"
-      select-block: "<black><bold>Sélectionnez block</bold></black>"
-      select-bundle: "<black><bold>Sélectionnez le Bundle</bold></black>"
-      select-type: "<black><bold>Sélectionnez le type de générateur</bold></black>"
+      admin-panel: "<black><bold>Panneau admin</bold></black>"
+      select-biome: "<black><bold>Choisir les biomes</bold></black>"
+      select-generator: "<black><bold>Choisir les générateurs</bold></black>"
+      select-block: "<black><bold>Choisir un bloc</bold></black>"
+      select-bundle: "<black><bold>Choisir un bundle</bold></black>"
+      select-type: "<black><bold>Choisir le type de générateur</bold></black>"
       view-bundle: "<black><bold>[bundle]</bold></black>"
-      manage-bundles: "<black><bold>Gérer Bundles</bold></black>"
+      manage-bundles: "<black><bold>Gérer les bundles</bold></black>"
       manage-generators: "<black><bold>Gérer les générateurs</bold></black>"
       view-island: "<black><bold>[island]</bold></black>"
       manage-islands: "<black><bold>Gérer les données des îles</bold></black>"
       library: "<black><bold>Bibliothèque</bold></black>"
       settings: "<black><bold>Paramètres</bold></black>"
-      configure-material-height: <black><bold>Configurer la hauteur du matériau</bold></black>
-      height-range-config: '<black><bold>Plage de hauteur : [material]</bold></black>'
-      select-generator: "<black><bold>Sélectionner des générateurs</bold></black>"
+      configure-material-height: "<black><bold>Hauteur des matériaux</bold></black>"
+      height-range-config: "<black><bold>Plage de hauteur : [material]</bold></black>"
     buttons:
-      default:
-        name: Générateur par défaut
-        description: "<gray>Les générateurs par défaut sont toujours </gray><gray>activé.</gray>"
-        enabled: "<aqua>Il s'agit du générateur par </aqua><green>défaut.</green>"
-        disabled: "<red>Il ne s'agit pas du générateur par défaut.</red>"
-      priority:
-        name: Priorité du générateur
+      min_height:
+        name: "<white><bold>Hauteur minimale</bold></white>"
         description: |-
-          Générateurs avec plus grand
-          numéro de priorité
-          être préféré si plusieurs
-          peut être appliqué au
-          même endroit
+          <gray>Définit la hauteur minimale
+          </gray><gray>de ce générateur.</gray>
+        value: "<gray>Valeur actuelle : </gray><aqua>[min_height]</aqua>"
+      max_height:
+        name: "<white><bold>Hauteur maximale</bold></white>"
+        description: |-
+          <gray>Définit la hauteur maximale
+          </gray><gray>de ce générateur.</gray>
+        value: "<gray>Valeur actuelle : </gray><aqua>[max_height]</aqua>"
+      height_range:
+        name: "<white><bold>Plage de hauteur</bold></white>"
+        description: |-
+          <gray>La plage de hauteur dans laquelle
+          </gray><gray>ce générateur fonctionne.</gray>
+        value: "<aqua>De </aqua><white>[min_height] </white><aqua>à </aqua><white>[max_height]</white>"
+      default:
+        name: "<white><bold>Générateur par défaut</bold></white>"
+        description: |-
+          <gray>Les générateurs par défaut sont
+          </gray><gray>toujours actifs.</gray>
+        enabled: |-
+          <aqua>C'est le générateur </aqua><green>par défaut</green><aqua>.</aqua>
+        disabled: |-
+          <aqua>Ce n'est </aqua><red>pas le générateur par défaut</red><aqua>.</aqua>
+      priority:
+        name: "<white><bold>Priorité du générateur</bold></white>"
+        description: |-
+          <gray>Si plusieurs générateurs
+          </gray><gray>peuvent s'appliquer au même
+          </gray><gray>endroit, c'est celui avec la
+          </gray><gray>plus grande priorité qui gagne.</gray>
         value: "<aqua>Priorité : </aqua><gray>[number]</gray>"
       type:
-        name: Type de générateur
+        name: "<white><bold>Type de générateur</bold></white>"
         description: |-
-          <gray>Définit quelle mécanique de
-          </gray><gray>lave déclenche ce
+          <gray>Définit quelle mécanique de lave
+          </gray><gray>vanilla déclenche ce
           </gray><gray>générateur.
 
-          </gray><gold><italic>Pavé: </italic></gold><gray>un courant de lave touche
-          </gray><gray>de l'eau au même niveau.
-
-          </gray><gold><italic>Pierre: </italic></gold><gray>la lave coule sur de l'eau.
-          </gray><gray>Fonctionne sur toute eau,
+          </gray><gold><italic>Pierre : </italic></gold><gray>un courant de lave
+          </gray><gray>touche de l'eau au même
+          </gray><gray>niveau.
+          </gray><gold><italic>Roche : </italic></gold><gray>la lave coule sur
+          </gray><gray>de l'eau. Marche avec toute eau,
           </gray><gray>océans compris.
-
-          </gray><gold><italic>Basalte: </italic></gold><gray>la lave coule sur du sol des
-          </gray><gray>âmes près de glace bleue.</gray>
+          </gray><gold><italic>Basalte : </italic></gold><gray>la lave coule sur de la
+          </gray><gray>terre des âmes à côté de glace bleue.</gray>
         value: "<aqua>Type : </aqua><gray>[type]</gray>"
       required_min_level:
-        name: Niveau d'île requis
-        description: Niveau insulaire minimal
-        value: "<aqua>Is level minimum requis : [number]</aqua>"
-      required_permissions:
-        name: Autorisations requises
+        name: "<white><bold>Niveau d'île minimum</bold></white>"
         description: |-
-          <gray>Liste des autorisations qui
-          </gray><gray>sont nécessaires pour débloquer
+          <gray>Niveau d'île minimum pour
+          </gray><gray>débloquer ce générateur.</gray>
+        value: "<aqua>Niveau minimum requis : [number]</aqua>"
+      required_permissions:
+        name: "<white><bold>Permissions requises</bold></white>"
+        description: |-
+          <gray>Liste des permissions
+          </gray><gray>nécessaires pour débloquer
           </gray><gray>ce générateur.</gray>
-        list: "<aqua>Permissions nécessaires :</aqua>"
+        list: "<aqua>Permissions requises :</aqua>"
         value: "<aqua>- [permission]</aqua>"
+        none: "<aqua>- aucune</aqua>"
+      required_generators:
+        name: "<white><bold>Générateurs requis</bold></white>"
+        description: |-
+          <gray>Générateurs à débloquer
+          </gray><gray>avant que ce générateur
+          </gray><gray>soit disponible.</gray>
+        list: "<aqua>Générateurs requis :</aqua>"
+        value: "<aqua>- [generator]</aqua>"
         none: "<aqua>- aucun</aqua>"
       purchase_cost:
-        name: Coût d'achat
+        name: "<white><bold>Prix d'achat</bold></white>"
         description: |-
-          Montant de crédits
-          doivent être payés une fois pour
-          déverrouiller ce générateur
-        value: "<aqua>Coût : [number]</aqua>"
+          <gray>Crédits nécessaires pour
+          </gray><gray>acheter ce générateur.</gray>
+        value: "<aqua>Prix : [number]</aqua>"
       activation_cost:
-        name: Coût d'activation
+        name: "<white><bold>Coût d'activation</bold></white>"
         description: |-
-          Montant de crédits
-          doivent être payés à chaque fois
-          pour l'activer
-          Générateur
+          <gray>Crédits nécessaires pour
+          </gray><gray>activer ou réactiver
+          </gray><gray>ce générateur.</gray>
         value: "<aqua>Coût : [number]</aqua>"
-      biomes:
-        name: Biomes opérationnels
+      exhaustion_limit:
+        name: "<white><bold>Limite d'épuisement</bold></white>"
         description: |-
-          Liste des biomes où
-          ce générateur
-          travail
+          <gray>Nombre maximum de blocs que ce
+          </gray><gray>générateur peut produire par période
+          </gray><gray>avant de passer en recharge.</gray>
+        value: "<aqua>Limite : [number] </aqua><gray>par période</gray>"
+        default: "<aqua>Utilise la valeur globale par défaut : </aqua><white>[number]</white>"
+        unlimited: "<aqua>Aucune limite</aqua>"
+      biomes:
+        name: "<white><bold>Biomes actifs</bold></white>"
+        description: |-
+          <gray>Liste des biomes où ce
+          </gray><gray>générateur peut fonctionner.</gray>
         list: "<aqua>Biomes :</aqua>"
         value: "<aqua>- [biome]</aqua>"
-        any: "<aqua>- tout</aqua>"
+        any: "<aqua>- tous</aqua>"
       treasure_amount:
-        name: Quantité de trésor
+        name: "<white><bold>Quantité de trésor</bold></white>"
         description: |-
-          Quantité de trésors
-          qui sera abandonné.
-        value: "<aqua>Montant : [number]</aqua>"
+          <gray>Quantité maximum de trésor
+          </gray><gray>qui peut tomber d'un coup.</gray>
+        value: "<aqua>Quantité : [number]</aqua>"
       treasure_chance:
-        name: Treasure Chance
+        name: "<white><bold>Chance de trésor</bold></white>"
         description: |-
-          Chance d'obtenir un trésor
-          être abandonné.
+          <gray>Chance qu'un trésor tombe
+          </gray><gray>quand un bloc est généré.</gray>
         value: "<aqua>Chance : [number]</aqua>"
       info:
-        name: Informations générales
+        name: "<white><bold>Infos générales</bold></white>"
         description: |-
-          Affiche des informations générales
-          à propos du générateur
+          <gray>Affiche les infos générales
+          </gray><gray>de ce générateur.</gray>
       blocks:
-        name: Liste de blocage
+        name: "<white><bold>Liste des blocs</bold></white>"
         description: |-
-          Affiche la liste des blocs
-          et leurs chances de
-          produire
+          <gray>Affiche la liste des blocs et
+          </gray><gray>leurs chances d'être générés.</gray>
       treasures:
-        name: Liste des trésors
+        name: "<white><bold>Liste des trésors</bold></white>"
         description: |-
-          Affiche la liste des trésors
-          et leurs chances de
-          être abandonné.
-          Les trésors sont lâchés
-          sur la génération de blocs
-        drag-and-drop: "<gray>Supporte le glisser-déposer \n</gray><gray>des objets aux espaces vides.</gray>"
+          <gray>Affiche la liste des trésors et
+          </gray><gray>leurs chances de tomber.
+          </gray><gray>Les trésors tombent
+          </gray><gray>quand des blocs sont générés.</gray>
+        drag-and-drop: |-
+          <gray>Tu peux glisser-déposer des
+          </gray><gray>objets dans les cases vides.</gray>
       block-icon:
-        name: "[Matériel]"
-        description: 'Possibilité de générer : [#. ##]'
-        actual: "<aqua>Valeur de la base de données : [number]</aqua>"
-        height-range: '<gray>Plage de hauteur : </gray><aqua>[min_height] </aqua><gray>à </gray><aqua>[max_height]</aqua>'
-        no-height-range: <gray>Utilise la plage de hauteur par défaut du générateur</gray>
+        name: "<white><bold>[material]</bold></white>"
+        description: "<aqua>Chance : [#.##]</aqua>"
+        actual: "<aqua>Valeur dans la base de données : [number]</aqua>"
+        height-range: "<gray>Plage de hauteur : </gray><aqua>[min_height] </aqua><gray>à </gray><aqua>[max_height]</aqua>"
+        no-height-range: "<gray>Utilise la plage de hauteur par défaut du générateur</gray>"
       treasure-icon:
-        name: "[Matériel]"
-        description: 'Chance de tomber : [#. ####]'
-        actual: "<aqua>Valeur de la base de données : [number]</aqua>"
+        name: "<white><bold>[material]</bold></white>"
+        description: "<aqua>Chance : [#.####]</aqua>"
+        actual: "<aqua>Valeur dans la base de données : [number]</aqua>"
       show_cobblestone:
-        name: Générateurs Cobblestone
+        name: "<white><bold>Générateurs de pierre</bold></white>"
         description: |-
-          Affiche uniquement les pavés
-          générateurs
+          <gray>Affiche seulement les générateurs
+          </gray><gray>de pierre</gray>
       show_stone:
-        name: Générateurs de pierre
+        name: "<white><bold>Générateurs de roche</bold></white>"
         description: |-
-          Affiche uniquement la pierre
-          générateurs
+          <gray>Affiche seulement les générateurs
+          </gray><gray>de roche</gray>
       show_basalt:
-        name: Générateurs de basalte
+        name: "<white><bold>Générateurs de basalte</bold></white>"
         description: |-
-          Affiche uniquement le basalte
-          générateurs
+          <gray>Affiche seulement les générateurs
+          </gray><gray>de basalte</gray>
       toggle_visibility:
-        name: Déverrouillé uniquement
+        name: "<white><bold>Générateurs débloqués</bold></white>"
         description: |-
-          Affiche uniquement déverrouillé
-          générateurs
+          <gray>Affiche seulement les générateurs
+          </gray><gray>débloqués</gray>
       show_active:
-        name: Seulement actif
+        name: "<white><bold>Générateurs actifs</bold></white>"
         description: |-
-          Affiche uniquement actif
-          générateurs
+          <gray>Affiche seulement les générateurs
+          </gray><gray>actifs</gray>
       return:
-        name: Revenir
+        name: "<white><bold>Retour</bold></white>"
         description: |-
-          Retour au précédent
-          menu ou quitte l'interface graphique
+          <gray>Retour au menu précédent</gray>
+      quit:
+        name: "<white><bold>Quitter</bold></white>"
+        description: |-
+          <gray>Quitte le menu actuel</gray>
       previous:
-        name: Page précédente
-        description: Passer à la page précédente
+        name: "<white><bold>Page précédente</bold></white>"
+        description: |-
+          <gray>Aller à la page [number]</gray>
       next:
-        name: Page suivante
-        description: Passer à la page suivante
+        name: "<white><bold>Page suivante</bold></white>"
+        description: |-
+          <gray>Aller à la page [number]</gray>
       manage_users:
         name: "<white><bold>Gérer les données des îles</bold></white>"
         description: |-
-          <gray>Gérer les données des îles
-          </gray><gray>dans le mode de jeu actuel.</gray>
+          <gray>Gère les données des îles
+          </gray><gray>du mode de jeu actuel.</gray>
       manage_generator_tiers:
         name: "<white><bold>Gérer les générateurs</bold></white>"
         description: |-
-          <gray>Gérer les générateurs
-          </gray><gray>dans le mode de jeu actuel.</gray>
+          <gray>Gère les générateurs
+          </gray><gray>du mode de jeu actuel.</gray>
       manage_generator_bundles:
-        name: "<white><bold>Manage Bundles</bold></white>"
+        name: "<white><bold>Gérer les bundles</bold></white>"
         description: |-
-          <gray>Gérer les Bundles
-          </gray><gray>dans le mode de jeu actuel.</gray>
+          <gray>Gère les bundles
+          </gray><gray>du mode de jeu actuel.</gray>
       settings:
         name: "<white><bold>Paramètres</bold></white>"
         description: |-
-          <gray>Vérifier et modifier
+          <gray>Consulte et modifie
           </gray><gray>les paramètres de l'addon.</gray>
       import_template:
-        name: "<white><bold>Modèle d'importation</bold></white>"
+        name: "<white><bold>Importer le modèle</bold></white>"
         description: |-
-          <gray>Modèle d'importation
-          </gray><gray>situé dans le dossier
-          </gray><gray>addon.</gray>
+          <gray>Importe le fichier modèle
+          </gray><gray>qui se trouve dans le
+          </gray><gray>dossier de l'addon.</gray>
       web_library:
         name: "<white><bold>Bibliothèque en ligne</bold></white>"
         description: |-
-          <gray>Accéder au web
-          </gray><gray>bibliothèque qui contient
+          <gray>Ouvre la bibliothèque
+          </gray><gray>en ligne qui contient des
           </gray><gray>générateurs partagés.</gray>
       export_from_database:
-        name: "<white><bold>Exportation de la base de donnée</bold></white>"
+        name: "<white><bold>Exporter la base de données</bold></white>"
         description: |-
-          <gray>Exporter la base de données
-          </gray><gray>en un seul fichier situé dans
-          </gray><gray>le répertoire addon.</gray>
+          <gray>Exporte la base de données
+          </gray><gray>dans un seul fichier, dans
+          </gray><gray>le dossier de l'addon.</gray>
       import_to_database:
-        name: "<white><bold>Importation de la base de données</bold></white>"
+        name: "<white><bold>Importer une base de données</bold></white>"
         description: |-
-          <gray>Importer une base de données à partir de
-          </gray><gray>un fichier situé dans l'addon
-           </gray><gray>répertoire.</gray>
+          <gray>Importe une base de données depuis
+          </gray><gray>un fichier du dossier
+          </gray><gray>de l'addon.</gray>
       wipe_user_data:
-        name: "<white><bold>Effacer la base de données des utilisateurs</bold></white>"
+        name: "<white><bold>Vider la base des joueurs</bold></white>"
         description: |-
-          <gray>Suppression des données des utilisateurs
-          </gray><gray>pour chaque île du
+          <gray>Efface les données des joueurs
+          </gray><gray>de chaque île du
           </gray><gray>mode de jeu actuel.</gray>
       wipe_generator_data:
-        name: "<white><bold>Supprimer la base de donnée des générateurs</bold></white>"
+        name: "<white><bold>Vider la base des générateurs</bold></white>"
         description: |-
-          <gray>Efface les générateurs et bundle
-          </gray><gray>dans le mode de jeu actuel.</gray>
+          <gray>Efface les générateurs et les bundles
+          </gray><gray>du mode de jeu actuel.</gray>
       bundle_name:
-        name: "<white><bold>Nom du Bundle </bold></white>"
-        description: "<gray>Change le nom du bundle.</gray>"
+        name: "<white><bold>Nom du bundle</bold></white>"
+        description: |-
+          <gray>Change le nom du bundle.</gray>
         value: "<aqua>Nom : </aqua> [bundle]"
+      bundle_id:
+        name: "<white><bold>ID du bundle</bold></white>"
+        description: |-
+          <gray>L'ID actuel du bundle.</gray>
+        value: "<aqua>ID : </aqua> [id]"
       bundle_icon:
-        name: "<white><bold>Icone du Bundle </bold></white>"
-        description: "<gray>Changer l'icône du bundle.</gray>"
+        name: "<white><bold>Icône du bundle</bold></white>"
+        description: |-
+          <gray>Change l'icône du bundle.</gray>
       bundle_description:
-        name: "<white><bold>Description du Bundle</bold></white>"
+        name: "<white><bold>Description du bundle</bold></white>"
       bundle_info:
-        name: "<white><bold>Information général </bold></white>"
+        name: "<white><bold>Infos générales</bold></white>"
         description: |-
-          <gray>Afficher les informations générales
-          </gray><gray>à propos de ce bundle.</gray>
+          <gray>Affiche les infos générales
+          </gray><gray>de ce bundle.</gray>
       bundle_generators:
-        name: "<white><bold>Générateur</bold></white>"
+        name: "<white><bold>Générateurs</bold></white>"
         description: |-
-          <gray>Afficher une liste de générateurs
-          </gray><gray>affectés à ce bundle.</gray>
+          <gray>Affiche la liste des générateurs
+          </gray><gray>de ce bundle.</gray>
       add_generator:
         name: "<white><bold>Ajouter un générateur</bold></white>"
         description: |-
-          <gray>Ajouter un générateur
+          <gray>Ajoute un générateur
           </gray><gray>à ce bundle.</gray>
         list: "<aqua>Générateurs sélectionnés :</aqua>"
         value: "<aqua>- [generator]</aqua>"
       remove_generator:
-        name: "<white><bold>Supprimer le générateur</bold></white>"
+        name: "<white><bold>Retirer un générateur</bold></white>"
         description: |-
-          <gray>Supprimer un générateur
+          <gray>Retire un générateur
           </gray><gray>de ce bundle.</gray>
         list: "<aqua>Générateurs sélectionnés :</aqua>"
         value: "<aqua>- [generator]</aqua>"
       create_bundle:
-        name: "<white><bold>Créer Bundle</bold></white>"
+        name: "<white><bold>Créer un bundle</bold></white>"
         description: |-
-          <gray>Créer un nouveau bundle
+          <gray>Crée un nouveau bundle
           </gray><gray>pour ce mode de jeu.</gray>
       delete_bundle:
-        name: "<white><bold>Supprimer le Bundle</bold></white>"
-        description: "<gray>Supprimer complétement un bundle \n</gray><gray>de ce mode de jeu.</gray>"
+        name: "<white><bold>Supprimer un bundle</bold></white>"
+        description: |-
+          <gray>Supprime définitivement un
+          </gray><gray>bundle de ce mode de jeu.</gray>
         list: "<aqua>Bundles sélectionnés :</aqua>"
         value: "<aqua>- [bundle]</aqua>"
       name:
-        name: Nom du générateur
+        name: "<white><bold>Nom du générateur</bold></white>"
         description: |-
-          <gray>Titre pour ce générateur.
-          </gray><gray>Supporte les codes couleur.</gray>
+          <gray>Titre de ce générateur.
+          </gray><gray>Accepte les codes couleur.</gray>
         value: "<aqua>Nom : </aqua> [generator]"
+      id:
+        name: "<white><bold>ID du générateur</bold></white>"
+        description: |-
+          <gray>L'ID actuel du générateur.</gray>
+        value: "<aqua>ID : </aqua> [id]"
       icon:
-        name: Icône de générateur
-        description: "<gray>Objet utilisé pour afficher ce \n</gray><gray>Générateur  dans toutes les menus</gray>"
+        name: "<white><bold>Icône du générateur</bold></white>"
+        description: |-
+          <gray>Objet qui représente ce
+          </gray><gray>générateur dans tous les menus.</gray>
       locked_icon:
         name: "<white><bold>Icône verrouillée</bold></white>"
-        description: "<gray>Objet utilisé pour afficher ce générateur\n</gray><gray>dans toutes les interfaces graphiques \n</gray><gray>si il est verrouillé.</gray>"
-      description:
-        name: Description du générateur
         description: |-
-          <gray>Texte pour le générateur qui
-          </gray><gray>être écrit sous le titre.</gray>
+          <gray>Objet qui représente ce
+          </gray><gray>générateur dans tous les menus
+          </gray><gray>quand il est verrouillé.</gray>
+      description:
+        name: "<white><bold>Description du générateur</bold></white>"
+        description: |-
+          <gray>Texte du générateur, affiché
+          </gray><gray>sous le titre.</gray>
         value: "<aqua>Description :</aqua>"
       deployed:
-        name: Déployé
+        name: "<white><bold>Déployé</bold></white>"
         description: |-
           <gray>Les générateurs déployés sont visibles
-          </gray><gray>aux joueurs et accessible par eux.
+          </gray><gray>et accessibles par les joueurs.
           </gray><gray>Les générateurs non déployés ne
-          </gray><gray>génère pas des blocs.</gray>
-        enabled: "<aqua>Ce générateur est </aqua><green>déployé.</green>"
-        disabled: "<aqua>Ce générateur </aqua><green>n'est pas déployé.</green>"
+          </gray><gray>génèrent aucun bloc.</gray>
+        enabled: |-
+          <aqua>Ce générateur est </aqua><green>déployé.</green>
+        disabled: |-
+          <aqua>Ce générateur </aqua><red>n'est pas déployé.</red>
+      activate_on_unlock:
+        name: "<white><bold>Activer au déblocage</bold></white>"
+        description: |-
+          <gray>Si c'est activé, ce générateur
+          </gray><gray>s'active tout seul dès
+          </gray><gray>qu'il est débloqué.</gray>
+        enabled: |-
+          <aqua>Ce générateur </aqua><green>s'active au déblocage.</green>
+        disabled: |-
+          <aqua>Ce générateur </aqua><red>ne s'active pas au déblocage.</red>
       add_material:
-        name: "<white><bold>Ajouter matériel</bold></white>"
+        name: "<white><bold>Ajouter un matériau</bold></white>"
         description: |-
-          <gray>Ajouter du nouveau matériel à la
-          </gray><gray>liste des matériaux actuels.</gray>
+          <gray>Ajoute un nouveau matériau
+          </gray><gray>à la liste actuelle.</gray>
+      add_custom_block:
+        name: "<white><bold>Ajouter un bloc personnalisé</bold></white>"
+        description: |-
+          <gray>Ajoute un bloc personnalisé de
+          </gray><gray>ItemsAdder, CraftEngine,
+          </gray><gray>Oraxen ou Nexo grâce à son ID.</gray>
       remove_material:
-        name: "<white><bold>Enlever des matériaux</bold></white>"
+        name: "<white><bold>Retirer des matériaux</bold></white>"
         description: |-
-          <gray>Supprimer les matériaux
-          </gray><gray>sélectionner de la liste.</gray>
-        selected-materials: "<gray>Matériaux sélectionnés:</gray>"
+          <gray>Retire les matériaux
+          </gray><gray>sélectionnés de la liste.</gray>
+        selected-materials: "<gray>Matériaux sélectionnés :</gray>"
         list-value: "<gray>- [number] x [value]</gray>"
       create_generator:
         name: "<white><bold>Créer un générateur</bold></white>"
         description: |-
-          <gray>Créer un nouveau
+          <gray>Crée un nouveau
           </gray><gray>générateur pour
           </gray><gray>le mode de jeu.</gray>
       delete_generator:
-        name: "<white><bold>Supprimer le générateur</bold></white>"
-        description: "<gray>Supprimer définitivement le \n</gray><gray>générateur du mode jeu .</gray>"
+        name: "<white><bold>Supprimer un générateur</bold></white>"
+        description: |-
+          <gray>Supprime définitivement un
+          </gray><gray>générateur du mode de jeu.</gray>
         list: "<aqua>Générateurs sélectionnés :</aqua>"
         value: "<aqua>- [generator]</aqua>"
       island_name:
@@ -353,405 +434,423 @@ stone-generator:
         description: |-
           <gray>[owner]
           </gray><aqua>[members]
-          </aqua><aqua>Île ID: </aqua><gray>[id]</gray>
+          </aqua><aqua>ID de l'île : </aqua><gray>[id]</gray>
         owner: "<aqua>Propriétaire : [player]</aqua>"
         list: "<aqua>Membres :</aqua>"
         value: "<aqua>- [player]</aqua>"
       island_working_range:
-        name: "<white><bold>Distance de travail de l'ile</bold></white>"
+        name: "<white><bold>Portée de l'île</bold></white>"
         description: |-
-          <gray>Distance de travail pour les générateurs
-          </gray><gray>sur l'île actuelle.
-          </gray><gray>0 et moins signifie illimité.</gray>
-        value: "<aqua>Distance : [number]</aqua>"
+          <gray>Portée de fonctionnement des
+          </gray><gray>générateurs sur l'île actuelle.
+          </gray><gray>0 ou moins = portée
+          </gray><gray>illimitée.</gray>
+        value: "<aqua>Portée : [number]</aqua>"
         overwritten: |-
-          <red>Le propriétaire a une autorisation qui
-          </red><red>écrase la distance de travail.</red>
+          <red>Le propriétaire a une permission
+          </red><red>qui remplace la portée.</red>
       owner_working_range:
-        name: "<white><bold>Distance de travail du propriétaire</bold></white>"
+        name: "<white><bold>Portée du propriétaire</bold></white>"
         description: |-
-          <gray>Gamme de travail pour les générateurs
-          </gray><gray>pour le propriétaire actuel.
-          </gray><gray>"0" signifie que la fourchette du propriétaire est
-          </gray><gray>ignorée.
-          </gray><gray>"-1" signifie que le propriétaire a
-          </gray><gray>portée de travail illimitée.
-          "</gray><gray> Autorisation pour l'utilisateur d'attribuer :"
-          "</gray><gray><italic>'[gamemode].générateur de pierres."
-          "</italic></gray><italic><gray><italic>max-range.<nombre>'"</italic></gray></italic>
-        value: "<aqua>Distance : [number]</aqua>"
+          <gray>Portée de fonctionnement des
+          </gray><gray>générateurs pour le propriétaire actuel.
+          </gray><gray>'0' : la portée du propriétaire
+          </gray><gray>est ignorée.
+          </gray><gray>'-1' : le propriétaire a une
+          </gray><gray>portée illimitée.
+          "</gray><gray> Permission à donner au joueur :"
+          "</gray><gray><italic>'[gamemode].stone-generator."
+          "</italic></gray><italic><gray><italic>max-range.<number>'"</italic></gray></italic>
+        value: "<aqua>Portée : [number]</aqua>"
       island_max_generators:
-        name: "<white><bold>Nombre de générateur maximum</bold></white>"
-        description: "<gray>Nombre de générateur \n</gray><gray>maximum actif autorisés\n</gray><gray>en même temps \n</gray><gray>pour l'île actuelle.\n</gray><gray>0 et en dessous signifie \n</gray><gray>illimité.</gray>"
-        value: "<aqua>Générateurs Max : [number]</aqua>"
-        overwritten: |-
-          <red>Le propriétaire a une autorisation qui
-          </red><red>écrase le compte du générateur.</red>
-      owner_max_generators:
-        name: "<white><bold>Maximum de propriétaire du générateur</bold></white>"
-        description: "<gray>Maximum de concurrent actif \n</gray><gray>niveaux de générateur que le\nLe propriétaire de l'île \n</gray><gray>est autorisé.\n</gray><gray>\"0\" signifie que le montant du propriétaire\n</gray><gray>est ignorée.\n</gray><gray>\"-1\" signifie que le propriétaire a\n</gray><gray>nombre illimité de générateurs.\n\"</gray><gray> Autorisation pour l'utilisateur d'attribuer :\"\n\"</gray><gray><italic>'[gamemode].stone-generator.\"\n\"</italic></gray><italic><gray><italic>active-generators.<number>'\"</italic></gray></italic>"
-        value: "<aqua>Maximum de générateur : [number]</aqua>"
-      island_bundle:
-        name: "<white><bold>Bundle d'île</bold></white>"
+        name: "<white><bold>Générateurs max de l'île</bold></white>"
         description: |-
-          <gray>Bundle qui est attribuée à
+          <gray>Nombre maximum de paliers
+          </gray><gray>de générateurs actifs en
+          </gray><gray>même temps sur
           </gray><gray>l'île actuelle.
-          </gray><gray>Seuls les générateurs de ce bundle
-          </gray><gray>peut être utilisé sur l'île.</gray>
+          </gray><gray>0 ou moins =
+          </gray><gray>illimité.</gray>
+        value: "<aqua>Générateurs max : [number]</aqua>"
+        overwritten: |-
+          <red>Le propriétaire a une permission
+          </red><red>qui remplace le nombre de générateurs.</red>
+      owner_max_generators:
+        name: "<white><bold>Générateurs max du propriétaire</bold></white>"
+        description: |-
+          <gray>Nombre maximum de paliers de
+          </gray><gray>générateurs actifs en même temps
+          </gray><gray>pour le propriétaire de l'île.
+          </gray><gray>'0' : le nombre du propriétaire
+          </gray><gray>est ignoré.
+          </gray><gray>'-1' : le propriétaire a un
+          </gray><gray>nombre de générateurs illimité.
+          "</gray><gray> Permission à donner au joueur :"
+          "</gray><gray><italic>'[gamemode].stone-generator."
+          "</italic></gray><italic><gray><italic>active-generators.<number>'"</italic></gray></italic>
+        value: "<aqua>Générateurs max : [number]</aqua>"
+      island_bundle:
+        name: "<white><bold>Bundle de l'île</bold></white>"
+        description: |-
+          <gray>Bundle attribué à
+          </gray><gray>l'île actuelle.
+          </gray><gray>Seuls les générateurs de ce
+          </gray><gray>bundle peuvent être utilisés
+          </gray><gray>sur l'île.</gray>
         value: "<aqua>Bundle : [bundle]</aqua>"
         overwritten: |-
-          <red>Le propriétaire a une autorisation qui
-          </red><red>écrase le bundle.</red>
+          <red>Le propriétaire a une permission
+          </red><red>qui remplace le bundle.</red>
       owner_bundle:
-        name: "<white><bold>Propriétaire du Bundle</bold></white>"
+        name: "<white><bold>Bundle du propriétaire</bold></white>"
         description: |-
-          <gray>bundle qui est attribuée au
+          <gray>Bundle attribué au
           </gray><gray>propriétaire actuel de l'île.
-          </gray><gray>Seuls les générateurs de ce bundle
-          </gray><gray>peut être utilisé sur l'île.
-          "</gray><gray> Permission pour l'utilisateur d'attribuer :"
+          </gray><gray>Seuls les générateurs de ce
+          </gray><gray>bundle peuvent être utilisés
+          </gray><gray>sur l'île.
+          "</gray><gray> Permission à donner au joueur :"
           "</gray><gray><italic>'[gamemode].stone-generator."
           "</italic></gray><italic><gray><italic>bundle.<bundle-id>'"</italic></gray></italic>
         value: "<aqua>Bundle : [bundle]</aqua>"
       island_info:
-        name: "<white><bold>Information général</bold></white>"
+        name: "<white><bold>Infos générales</bold></white>"
         description: |-
-          <gray>Affiche des informations générales
+          <gray>Affiche les infos générales
           </gray><gray>de cette île.</gray>
       island_generators:
         name: "<white><bold>Générateurs de l'île</bold></white>"
         description: |-
-          <gray>Affiche la liste de tous les générateurs
-          </gray><gray>qui sont disponibles pour
+          <gray>Affiche la liste de tous les
+          </gray><gray>générateurs disponibles pour
           </gray><gray>l'île actuelle.</gray>
       reset_to_default:
-        name: "<white><bold>Rétablir par défauts</bold></white>"
-        description: "<gray>Remise à zéro de toutes les valeurs\n</gray><gray>aux valeurs par défaut \n</gray><gray>des réglages.</gray>"
+        name: "<white><bold>Valeurs par défaut</bold></white>"
+        description: |-
+          <gray>Remet toutes les valeurs de l'île
+          </gray><gray>aux valeurs par défaut
+          </gray><gray>des paramètres.</gray>
       is_online:
         name: "<white><bold>Joueurs en ligne</bold></white>"
         description: |-
-          <gray>List of online player
-          </gray><gray>islands.</gray>
+          <gray>Liste des îles des joueurs
+          </gray><gray>en ligne.</gray>
       all_islands:
         name: "<white><bold>Toutes les îles</bold></white>"
-        description: "<gray>Liste de toutes les îles.</gray>"
+        description: |-
+          <gray>Liste de toutes les îles.</gray>
       search:
-        name: "<white><bold>Recherchez</bold></white>"
-        description: "<gray>Recherche d'une île spécifique.</gray>"
+        name: "<white><bold>Rechercher</bold></white>"
+        description: |-
+          <gray>Cherche une île
+          </gray><gray>précise.</gray>
         search: "<aqua>Valeur : [value]</aqua>"
       offline_generation:
         name: "<white><bold>Génération hors ligne</bold></white>"
         description: |-
-          & 7 Empêche les blocs d'être
-          & 7 générés si tous les îlots
-          & 7 membres sont hors ligne.
-        enabled: "& b La génération hors ligne est & a activée & b."
-        disabled: "& b La génération hors ligne est & c désactivée & b."
+          <gray>Empêche la génération de blocs
+          </gray><gray>quand tous les membres de
+          </gray><gray>l'île sont hors ligne.</gray>
+        enabled: |-
+          <aqua>La génération hors ligne est </aqua><green>activée </green><aqua>.</aqua>
+        disabled: |-
+          <aqua>La génération hors ligne est </aqua><red>désactivée </red><aqua>.</aqua>
       use_physic:
-        name: "& f & l Utiliser la physique"
+        name: "<white><bold>Utiliser la physique</bold></white>"
         description: |-
-          & 7 Utilisation de la physique sur un bloc
-          & 7 génération permet le
-          & 7 utilisation de machines Redstone,
-          & 7 mais cela réduit le serveur
-          & 7 performances un peu.
-        enabled: "& b La physique est & a activée & b."
-        disabled: "& b La physique est & c désactivée & b."
-      working_range:
-        name: "& f & l Plage de travail par défaut"
-        description: |-
-          & 7 Distance des joueurs jusqu'à
-          La génération de blocs & 7 s'arrêtera.
-          & 7 0 et moins signifie illimité.
-          & 7 Le réglage nécessite un serveur
-          & 7 redémarrer pour activer.
-        value: "& b Plage : [nombre]"
-      active_generators:
-        name: "& f & l Générateurs actifs par défaut"
-        description: |-
-          & 7 Montant maximum par défaut de
-          & 7 générateurs actifs au
-          & 7 en même temps.
-          & 7 0 et moins signifie illimité.
-        value: "& b Compte : [nombre]"
-      show_filters:
-        name: "& f & l Afficher les filtres"
-        description: |-
-          & 7 filtres sont une rangée supérieure dans
-          & 7 Player GUI, qui permet
-          & 7 pour afficher uniquement les générateurs
-          & 7 par type ou statut.
-          & 7 Ce paramètre désactive
-          & 7 et les cache.
-        enabled: "& b Les filtres sont & a activés & b."
-        disabled: "& b Les filtres sont & c désactivés & b."
-      border_block:
-        name: "& f & l Border Block"
-        description: |-
-          & 7 Le bloc de bordure est un matériau
-          & 7 qui entoure l'interface utilisateur graphique.
-          & 7 La mise à l'air désactive
-          & 7 il.
-      border_block_name:
-        name: "& f & l Nom du bloc de bordure"
-        description: |-
-          & 7 Afficher le nom d'une bordure
-          & 7 bloc.
-          & 7 S'il est défini sur vide, alors
-          & 7, il utilisera le nom du bloc.
-          & 7 Pour le définir comme 1 espace vide,
-          "& 7 écrivez" vide "."
-        value: "& b Nom : `& r [nom] & r & b`"
-      unlock_notify:
-        name: "& f & l Notifier lors du déverrouillage"
-        description: |-
-          & 7 Un message sera envoyé
-          & 7 à un utilisateur lors du déverrouillage
-          & 7 un nouveau générateur.
-        enabled: "& b La notification au déverrouillage est & a activée & b."
-        disabled: "& b La notification au déverrouillage est & c désactivée & b."
-      disable_on_activate:
-        name: "& f & l Désactiver lors de l'activation"
-        description: |-
-          & 7 Désactiver le plus ancien générateur actif
-          & 7 si l'utilisateur active un nouveau
-          & 7 générateur.
-          & 7 Utile pour les situations où
-          & 7 un seul générateur est autorisé.
-        enabled: "& b Désactiver lors de l'activation est & a activé & b."
-        disabled: "& b Désactiver lors de l'activation est & c désactivé & b."
-      library:
-        name: "& f & l [nom]"
-        description: |-
-          & 7 [description]
-          & 7 Auteur: [auteur]
-          & 7 Créé pour [gamemode]
-          & 7 Langue: [lang]
-          & 7 Version: [version]
-      accept_blocks:
-        name: "& f & l Accepter les blocs"
-        description: |-
-          & 7 Accepte les blocs sélectionnés
-          & 7 et retourne.
-        selected-blocks: "& 7 blocs sélectionnés:"
-        list-value: "& 7 - [valeur]"
-      material-icon:
-        name: "& f & l [matériau]"
-        description: '<gray>ID du bloc : [id]</gray>'
-      search_block:
-        name: "& f & l Recherche"
-        description: |-
-          & 7 Rechercher un
-          & 7 bloc.
-        search: "& b Valeur : [valeur]"
-      accept_biome:
-        name: "& f & l Accepter les biomes"
-        description: |-
-          & 7 Accepte les biomes sélectionnés
-          & 7 et retourne.
-        selected-biomes: "& 7 biomes sélectionnés:"
-        list-value: "& 7 - [valeur]"
-      biome-icon:
-        name: "& f & l [biome]"
-      biome-groups:
-        lush:
-          name: "& f & l Lush"
-          description: "& 7 Afficher uniquement des biomes luxuriants"
-        dry:
-          name: "& f & l Sec"
-          description: "& 7 Afficher uniquement les biomes secs"
-        cold:
-          name: "& f & l froid"
-          description: "& 7 Afficher uniquement les biomes froids"
-        snowy:
-          name: "& f & l Neigeux"
-          description: "& 7 Afficher uniquement les biomes enneigés"
-        ocean:
-          name: "& f & l Océan"
-          description: "& 7 Afficher uniquement les biomes océaniques"
-        nether:
-          name: "& f & l Nether"
-          description: "& 7 Afficher uniquement les biomes du Nether"
-        the_end:
-          name: "& f & l La fin"
-          description: "& 7 Afficher uniquement les biomes finaux"
-        neutral:
-          name: "& f & l Neutre"
-          description: "& 7 Afficher uniquement les biomes neutres"
-        unused:
-          name: "& f & l inutilisé"
-          description: "& 7 Afficher uniquement les biomes inutilisés"
-        cave:
-          description: <gray>Afficher uniquement les biomes de grotte</gray>
-          name: <white><bold>Grotte</bold></white>
-        temperate:
-          description: <gray>Afficher uniquement les biomes tempérés</gray>
-          name: <white><bold>Tempéré</bold></white>
-        warm:
-          description: <gray>Afficher uniquement les biomes chauds</gray>
-          name: <white><bold>Chaud</bold></white>
-      generator-types:
-        cobblestone:
-          name: "& f & l Pavé"
-          description: |-
-            & 7 Fonctionne uniquement avec des pavés
-            & 7 générateurs.
-        stone:
-          name: "& f & l Pierre"
-          description: |-
-            & 7 Fonctionne uniquement avec la pierre
-            & 7 générateurs.
-        basalt:
-          name: "& f & l Basalte"
-          description: |-
-            & 7 Fonctionne uniquement avec du basalte
-            & 7 générateurs.
-        cobblestone_or_stone:
-          name: "& f & l Pavé ou Pierre"
-          description: |-
-            & 7 Fonctionne avec des pavés et
-            & 7 générateurs de pierre.
-        basalt_or_cobblestone:
-          name: "& f & l Basalte ou Pavé"
-          description: |-
-            & 7 Fonctionne avec le basalte et
-            & 7 générateurs pavés.
-        basalt_or_stone:
-          name: "& f & l Basalte ou Pierre"
-          description: |-
-            & 7 Fonctionne avec le basalte et
-            & 7 générateurs de pierre.
-        any:
-          name: "& f & l Quelconque"
-          description: "& 7 Fonctionne avec n'importe quel générateur."
-      bundle_id:
-        description: <gray>L'ID du lot actuel.</gray>
-        name: <white><bold>ID du lot</bold></white>
-        value: '<aqua>ID : </aqua> [id]'
-      clear-height-range:
-        description: "<gray>Supprimer la plage de hauteur spécifique\n</gray><gray>pour ce matériau.\n</gray><gray>Il utilisera la plage de hauteur\n</gray><gray>par défaut du générateur à la place.</gray>"
-        name: <white><bold>Effacer la plage de hauteur</bold></white>
-      exhaustion_limit:
-        default: '<aqua>Utilise la valeur globale par défaut : </aqua><white>[number]</white>'
-        description: "<gray>Nombre maximal de blocs que ce\n</gray><gray>générateur peut produire par période\n</gray><gray>avant de passer en recharge.</gray>"
-        name: <white><bold>Limite d'épuisement</bold></white>
-        unlimited: <aqua>Aucune limite</aqua>
-        value: '<aqua>Limite : [number] </aqua><gray>par période</gray>'
-      height_range:
-        description: "<gray>La plage de hauteur dans laquelle\n</gray><gray>ce générateur fonctionne.</gray>"
-        name: <white><bold>Plage de hauteur</bold></white>
-        value: <aqua>De </aqua><white>[min_height] </white><aqua>à </aqua><white>[max_height]</white>
-      id:
-        description: <gray>L'ID du générateur actuel.</gray>
-        name: <white><bold>ID du générateur</bold></white>
-        value: '<aqua>ID : </aqua> [id]'
-      max-height:
-        description: "<gray>Définir la hauteur maximale\n</gray><gray>pour ce matériau.\n</gray><gray>Valeur actuelle : </gray><aqua>[max_height]</aqua>"
-        name: <white><bold>Hauteur maximale</bold></white>
-        value: <aqua>[max_height]</aqua>
-      max_height:
-        description: "<gray>Définir la hauteur maximale\n</gray><gray>pour ce matériau.</gray>"
-        name: <white><bold>Hauteur maximale</bold></white>
-        value: '<gray>Valeur actuelle : </gray><aqua>[max_height]</aqua>'
-      min-height:
-        description: "<gray>Définir la hauteur minimale\n</gray><gray>pour ce matériau.\n</gray><gray>Valeur actuelle : </gray><aqua>[min_height]</aqua>"
-        name: <white><bold>Hauteur minimale</bold></white>
-        value: <aqua>[min_height]</aqua>
-      min_height:
-        description: "<gray>Définir la hauteur minimale\n</gray><gray>pour ce matériau.</gray>"
-        name: <white><bold>Hauteur minimale</bold></white>
-        value: '<gray>Valeur actuelle : </gray><aqua>[min_height]</aqua>'
-      quit:
-        description: <gray>Quitter le menu actuel</gray>
-        name: <white><bold>Quitter</bold></white>
+          <gray>Activer la physique pendant
+          </gray><gray>la génération de blocs permet
+          </gray><gray>d'utiliser des machines en redstone,
+          </gray><gray>mais ça réduit un peu les
+          </gray><gray>performances du serveur.</gray>
+        enabled: |-
+          <aqua>La physique est </aqua><green>activée </green><aqua>.</aqua>
+        disabled: |-
+          <aqua>La physique est </aqua><red>désactivée </red><aqua>.</aqua>
       use_bank:
-        description: "<gray>Utilise le compte bancaire de l'île\n</gray><gray>pour tous les achats et\n</gray><gray>activations.\n</gray><gray>Nécessite le Bank Addon.</gray>"
-        disabled: <aqua>L'utilisation de la banque est </aqua><red>désactivée </red><aqua>.</aqua>
-        enabled: <aqua>L'utilisation de la banque est </aqua><green>activée </green><aqua>.</aqua>
-        name: <white><bold>Utiliser la banque</bold></white>
-      accept_generator:
-        name: "<white><bold>Accepter les générateurs</bold></white>"
+        name: "<white><bold>Utiliser la banque</bold></white>"
         description: |-
-          <gray>Accepte les générateurs
-          </gray><gray>sélectionnés et revient.</gray>
+          <gray>Utilise le compte en banque de l'île
+          </gray><gray>pour tous les achats et
+          </gray><gray>toutes les activations.
+          </gray><gray>Nécessite l'addon Bank.</gray>
+        enabled: |-
+          <aqua>L'utilisation de la banque est </aqua><green>activée </green><aqua>.</aqua>
+        disabled: |-
+          <aqua>L'utilisation de la banque est </aqua><red>désactivée </red><aqua>.</aqua>
+      working_range:
+        name: "<white><bold>Portée par défaut</bold></white>"
+        description: |-
+          <gray>Distance aux joueurs au-delà
+          </gray><gray>de laquelle la génération s'arrête.
+          </gray><gray>0 ou moins = illimitée.
+          </gray><gray>Ce réglage nécessite un
+          </gray><gray>redémarrage du serveur.</gray>
+        value: "<aqua>Portée : [number]</aqua>"
+      active_generators:
+        name: "<white><bold>Générateurs actifs par défaut</bold></white>"
+        description: |-
+          <gray>Nombre maximum par défaut de
+          </gray><gray>générateurs actifs en
+          </gray><gray>même temps.
+          </gray><gray>0 ou moins = illimité.</gray>
+        value: "<aqua>Nombre : [number]</aqua>"
+      show_filters:
+        name: "<white><bold>Afficher les filtres</bold></white>"
+        description: |-
+          <gray>Les filtres sont la rangée du haut
+          </gray><gray>du menu joueur. Ils permettent
+          </gray><gray>de n'afficher que les générateurs
+          </gray><gray>d'un type ou d'un statut.
+          </gray><gray>Ce réglage les désactive
+          </gray><gray>et les cache.</gray>
+        enabled: |-
+          <aqua>Les filtres sont </aqua><green>activés </green><aqua>.</aqua>
+        disabled: |-
+          <aqua>Les filtres sont </aqua><red>désactivés </red><aqua>.</aqua>
+      border_block:
+        name: "<white><bold>Bloc de bordure</bold></white>"
+        description: |-
+          <gray>Le bloc de bordure est le matériau
+          </gray><gray>qui entoure le menu joueur.
+          </gray><gray>Mets-le sur air pour le
+          </gray><gray>désactiver.</gray>
+      border_block_name:
+        name: "<white><bold>Nom du bloc de bordure</bold></white>"
+        description: |-
+          <gray>Nom affiché du bloc
+          </gray><gray>de bordure.
+          </gray><gray>S'il est vide, c'est le
+          </gray><gray>nom du bloc qui est utilisé.
+          </gray><gray>Pour mettre un seul espace,
+          "</gray><gray> écris 'empty'."</gray>
+        value: "<aqua>Nom : `</aqua>[name]<aqua>`</aqua>"
+      unlock_notify:
+        name: "<white><bold>Prévenir au déblocage</bold></white>"
+        description: |-
+          <gray>Un message est envoyé
+          </gray><gray>au joueur quand il débloque
+          </gray><gray>un nouveau générateur.</gray>
+        enabled: |-
+          <aqua>La notification au déblocage est </aqua><green>activée </green><aqua>.</aqua>
+        disabled: |-
+          <aqua>La notification au déblocage est </aqua><red>désactivée </red><aqua>.</aqua>
+      disable_on_activate:
+        name: "<white><bold>Désactiver à l'activation</bold></white>"
+        description: |-
+          <gray>Désactive le plus ancien générateur
+          </gray><gray>actif quand le joueur en active
+          </gray><gray>un nouveau.
+          </gray><gray>Pratique quand un seul
+          </gray><gray>générateur est autorisé.</gray>
+        enabled: |-
+          <aqua>La désactivation à l'activation est </aqua><green>activée </green><aqua>.</aqua>
+        disabled: |-
+          <aqua>La désactivation à l'activation est </aqua><red>désactivée </red><aqua>.</aqua>
+      library:
+        name: "<white><bold>[name]</bold></white>"
+        description: |-
+          <gray>[description]
+          </gray><gray>Auteur : [author]
+          </gray><gray>Créé pour [gamemode]
+          </gray><gray>Langue : [lang]
+          </gray><gray>Version : [version]</gray>
+      accept_blocks:
+        name: "<white><bold>Valider les blocs</bold></white>"
+        description: |-
+          <gray>Valide les blocs sélectionnés
+          </gray><gray>et revient en arrière.</gray>
+        selected-blocks: "<gray>Blocs sélectionnés :</gray>"
+        list-value: "<gray>- [value]</gray>"
+      material-icon:
+        name: "<white><bold>[material]</bold></white>"
+        description: "<gray>ID du bloc : [id]</gray>"
+      search_block:
+        name: "<white><bold>Rechercher</bold></white>"
+        description: |-
+          <gray>Cherche un bloc
+          </gray><gray>précis.</gray>
+        search: "<aqua>Valeur : [value]</aqua>"
+      accept_biome:
+        name: "<white><bold>Valider les biomes</bold></white>"
+        description: |-
+          <gray>Valide les biomes sélectionnés
+          </gray><gray>et revient en arrière.</gray>
+        selected-biomes: "<gray>Biomes sélectionnés :</gray>"
+        list-value: "<gray>- [value]</gray>"
+      accept_generator:
+        name: "<white><bold>Valider les générateurs</bold></white>"
+        description: |-
+          <gray>Valide les générateurs sélectionnés
+          </gray><gray>et revient en arrière.</gray>
         selected-generators: "<gray>Générateurs sélectionnés :</gray>"
         list-value: "<gray>- [value]</gray>"
-      activate_on_unlock:
-        name: "<white><bold>Activer au déblocage</bold></white>"
+      biome-icon:
+        name: "<white><bold>[biome]</bold></white>"
+      min-height:
+        name: "<white><bold>Hauteur minimale</bold></white>"
         description: |-
-          <gray>Si activé, ce générateur
-          </gray><gray>est activé automatiquement
-          </gray><gray>dès qu'il est débloqué.</gray>
-        enabled: "<aqua>Ce générateur </aqua><green>s'active au déblocage.</green>"
-        disabled: "<aqua>Ce générateur </aqua><red>ne s'active pas au déblocage.</red>"
-      add_custom_block:
-        name: "<white><bold>Ajouter un bloc personnalisé</bold></white>"
+          <gray>Définit la hauteur minimale
+          </gray><gray>de ce matériau.
+          </gray><gray>Valeur actuelle : </gray><aqua>[min_height]</aqua>
+        value: "<aqua>[min_height]</aqua>"
+      max-height:
+        name: "<white><bold>Hauteur maximale</bold></white>"
         description: |-
-          <gray>Ajoutez un bloc issu de
-          </gray><gray>ItemsAdder, CraftEngine,
-          </gray><gray>Oraxen ou Nexo via son ID.</gray>
-      required_generators:
-        name: "<white><bold>Générateurs requis</bold></white>"
+          <gray>Définit la hauteur maximale
+          </gray><gray>de ce matériau.
+          </gray><gray>Valeur actuelle : </gray><aqua>[max_height]</aqua>
+        value: "<aqua>[max_height]</aqua>"
+      clear-height-range:
+        name: "<white><bold>Effacer la plage de hauteur</bold></white>"
         description: |-
-          <gray>Générateurs qui doivent être
-          </gray><gray>débloqués avant que celui-ci
-          </gray><gray>ne devienne disponible.</gray>
-        list: "<aqua>Générateurs requis :</aqua>"
-        value: "<aqua>- [generator]</aqua>"
-        none: "<aqua>- aucun</aqua>"
+          <gray>Supprime la plage de hauteur
+          </gray><gray>propre à ce matériau.
+          </gray><gray>C'est la plage par défaut du
+          </gray><gray>générateur qui sera utilisée.</gray>
+      biome-groups:
+        temperate:
+          name: "<white><bold>Tempérés</bold></white>"
+          description: |-
+            <gray>Affiche seulement les biomes tempérés</gray>
+        warm:
+          name: "<white><bold>Chauds</bold></white>"
+          description: |-
+            <gray>Affiche seulement les biomes chauds</gray>
+        cold:
+          name: "<white><bold>Froids</bold></white>"
+          description: |-
+            <gray>Affiche seulement les biomes froids</gray>
+        snowy:
+          name: "<white><bold>Enneigés</bold></white>"
+          description: |-
+            <gray>Affiche seulement les biomes enneigés</gray>
+        ocean:
+          name: "<white><bold>Océans</bold></white>"
+          description: |-
+            <gray>Affiche seulement les biomes océaniques</gray>
+        nether:
+          name: "<white><bold>Nether</bold></white>"
+          description: |-
+            <gray>Affiche seulement les biomes du Nether</gray>
+        the_end:
+          name: "<white><bold>L'End</bold></white>"
+          description: |-
+            <gray>Affiche seulement les biomes de l'End</gray>
+        neutral:
+          name: "<white><bold>Neutres</bold></white>"
+          description: |-
+            <gray>Affiche seulement les biomes neutres</gray>
+        unused:
+          name: "<white><bold>Inutilisés</bold></white>"
+          description: |-
+            <gray>Affiche seulement les biomes inutilisés</gray>
+        cave:
+          name: "<white><bold>Grottes</bold></white>"
+          description: |-
+            <gray>Affiche seulement les biomes de grotte</gray>
+      generator-types:
+        cobblestone:
+          name: "<white><bold>Pierre</bold></white>"
+          description: |-
+            <gray>Marche seulement avec les
+            </gray><gray>générateurs de pierre.
+
+            </gray><gold><italic>Astuce :
+            </italic></gold><italic><gold><italic>Se forme quand un courant
+            </italic></gold></italic><italic><italic><gold><italic>de lave entre en contact
+            </italic></gold></italic></italic><italic><italic><italic><gold><italic>avec de l'eau.</italic></gold></italic></italic></italic>
+        stone:
+          name: "<white><bold>Roche</bold></white>"
+          description: |-
+            <gray>Marche seulement avec les
+            </gray><gray>générateurs de roche.
+
+            </gray><gold><italic>Astuce :
+            </italic></gold><italic><gold><italic>Se forme quand la lave coule
+            </italic></gold></italic><italic><italic><gold><italic>sur des blocs d'eau.</italic></gold></italic></italic>
+        basalt:
+          name: "<white><bold>Basalte</bold></white>"
+          description: |-
+            <gray>Marche seulement avec les
+            </gray><gray>générateurs de basalte.
+
+            </gray><gold><italic>Astuce :
+            </italic></gold><italic><gold><italic>Se forme quand la lave coule
+            </italic></gold></italic><italic><italic><gold><italic>sur de la terre des âmes
+            </italic></gold></italic></italic><italic><italic><italic><gold><italic>à côté de glace bleue.</italic></gold></italic></italic></italic>
+        cobblestone_or_stone:
+          name: "<white><bold>Pierre ou roche</bold></white>"
+          description: |-
+            <gray>Marche avec les générateurs
+            </gray><gray>de pierre et de roche.</gray>
+        basalt_or_cobblestone:
+          name: "<white><bold>Basalte ou pierre</bold></white>"
+          description: |-
+            <gray>Marche avec les générateurs
+            </gray><gray>de basalte et de pierre.</gray>
+        basalt_or_stone:
+          name: "<white><bold>Basalte ou roche</bold></white>"
+          description: |-
+            <gray>Marche avec les générateurs
+            </gray><gray>de basalte et de roche.</gray>
+        any:
+          name: "<white><bold>Tous</bold></white>"
+          description: |-
+            <gray>Marche avec tous les générateurs.</gray>
     tips:
-      click-to-previous: "& e Cliquez sur & 7 pour afficher la page précédente."
-      click-to-next: "& e Cliquez sur & 7 pour afficher la page suivante."
-      click-to-cancel: "& e Cliquez sur & 7 pour annuler."
-      click-to-choose: "& e Cliquez sur & 7 pour choisir."
-      click-to-select: "& e Cliquez sur & 7 pour sélectionner."
-      click-to-deselect: "& e Cliquez sur & 7 pour désélectionner."
-      click-to-accept: "& e Cliquez sur & 7 pour accepter et retourner."
-      click-to-filter-enable: "& e Cliquez sur & 7 pour activer le filtre."
-      click-to-filter-disable: "& e Cliquez sur & 7 pour désactiver le filtre."
-      click-to-activate: "& e Cliquez sur & 7 pour activer."
-      click-to-deactivate: "& e Cliquez sur & 7 pour désactiver."
+      click-to-previous: "<yellow>Clique </yellow><gray>pour voir la page précédente.</gray>"
+      click-to-next: "<yellow>Clique </yellow><gray>pour voir la page suivante.</gray>"
+      click-to-cancel: "<yellow>Clique </yellow><gray>pour annuler.</gray>"
+      click-to-choose: "<yellow>Clique </yellow><gray>pour choisir.</gray>"
+      click-to-select: "<yellow>Clique </yellow><gray>pour sélectionner.</gray>"
+      click-to-deselect: "<yellow>Clique </yellow><gray>pour désélectionner.</gray>"
+      click-to-accept: "<yellow>Clique </yellow><gray>pour valider et revenir.</gray>"
+      click-to-filter-enable: "<yellow>Clique </yellow><gray>pour activer le filtre.</gray>"
+      click-to-filter-disable: "<yellow>Clique </yellow><gray>pour désactiver le filtre.</gray>"
+      click-to-activate: "<yellow>Clique </yellow><gray>pour activer.</gray>"
+      click-to-deactivate: "<yellow>Clique </yellow><gray>pour désactiver.</gray>"
       click-gold-to-purchase: |-
-        & e Click & 7 sur le bloc d'or
-        & 7 à l'achat.
-      click-to-purchase: "& e Clique & 7 pour acheter."
-      click-to-return: "& e Cliquez sur & 7 pour revenir."
-      click-to-quit: "& e Cliquez sur & 7 pour quitter."
-      click-to-wipe: "& e Cliquez sur & 7 pour essuyer."
-      click-to-open: "& e Cliquez sur & 7 pour ouvrir."
-      click-to-export: "& e Cliquez sur & 7 pour lancer l'exportation."
-      click-to-change: "& e Cliquez sur & 7 pour changer."
+        <yellow>Clique </yellow><gray>sur le bloc d'or
+        </gray><gray>pour acheter.</gray>
+      click-to-purchase: "<yellow>Clique </yellow><gray>pour acheter.</gray>"
+      click-to-return: "<yellow>Clique </yellow><gray>pour revenir.</gray>"
+      click-to-quit: "<yellow>Clique </yellow><gray>pour quitter.</gray>"
+      click-to-wipe: "<yellow>Clique </yellow><gray>pour tout effacer.</gray>"
+      click-to-open: "<yellow>Clique </yellow><gray>pour ouvrir.</gray>"
+      click-to-export: "<yellow>Clique </yellow><gray>pour lancer l'export.</gray>"
+      click-to-change: "<yellow>Clique </yellow><gray>pour modifier.</gray>"
       click-on-item: |-
-        & e Clique & 7 sur l'élément de ton
-        & 7 inventaire.
-      click-to-view: "& e Cliquez sur & 7 pour afficher."
-      click-to-add: "& e Cliquez sur & 7 pour ajouter."
-      click-to-remove: "& e Cliquez sur & 7 pour supprimer."
-      select-before: "& e Sélectionnez & 7 avant de continuer."
-      click-to-create: "& e Cliquez sur & 7 pour créer."
-      right-click-to-select: "& e Cliquez avec le bouton droit de la souris & 7 pour sélectionner."
-      right-click-to-deselect: "& e Cliquez avec le bouton droit de la souris & 7 pour désélectionner."
-      click-to-toggle: "& e Cliquez sur & 7 pour basculer."
-      left-click-to-edit: "& e Clic gauche & 7 pour modifier."
-      right-click-to-lock: "& e Cliquez avec le bouton droit de la souris & 7 pour verrouiller."
-      right-click-to-unlock: "& e Cliquez avec le bouton droit de la souris & 7 pour déverrouiller."
-      click-to-perform: "& e Cliquez sur & 7 pour exécuter."
-      click-to-edit: "& e Cliquez sur & 7 pour modifier."
-      right-click-to-clear: "& e Cliquez avec le bouton droit de la souris & 7 pour effacer."
-      left-click-to-view: "& e Clic gauche & 7 pour afficher."
-      left-click-to-purchase: "& e Clic gauche & 7 pour acheter."
-      left-click-to-activate: "& e Clic gauche & 7 pour activer."
-      left-click-to-deactivate: "& e Clic gauche & 7 pour désactiver."
-      right-click-to-view: "& e Cliquez avec le bouton droit de la souris & 7 pour afficher."
-      right-click-to-purchase: "& e Clic droit & 7 pour acheter."
-      right-click-to-activate: "& e Cliquez avec le bouton droit de la souris & 7 pour activer."
-      right-click-to-deactivate: "& e Cliquez avec le bouton droit de la souris & 7 pour désactiver."
-      shift-click-to-view: "& e Shift Cliquez sur & 7 pour afficher."
-      shift-click-to-purchase: "& e Shift Click & 7 pour acheter."
-      shift-click-to-activate: "& e Shift Cliquez sur & 7 pour activer."
-      shift-click-to-deactivate: "& e Shift Cliquez sur & 7 pour désactiver."
-      shift-click-to-reset: "& e Shift Cliquez sur & 7 pour réinitialiser."
-      shift-left-click-to-set-height-range: <yellow>Maj+Clic gauche </yellow><gray>pour configurer la plage de hauteur.</gray>
+        <yellow>Clique </yellow><gray>sur un objet de ton
+        </gray><gray>inventaire.</gray>
+      click-to-view: "<yellow>Clique </yellow><gray>pour voir.</gray>"
+      click-to-add: "<yellow>Clique </yellow><gray>pour ajouter.</gray>"
+      click-to-remove: "<yellow>Clique </yellow><gray>pour retirer.</gray>"
+      select-before: "<yellow>Sélectionne </yellow><gray>avant de continuer.</gray>"
+      click-to-create: "<yellow>Clique </yellow><gray>pour créer.</gray>"
+      right-click-to-select: "<yellow>Clic droit </yellow><gray>pour sélectionner.</gray>"
+      right-click-to-deselect: "<yellow>Clic droit </yellow><gray>pour désélectionner.</gray>"
+      click-to-toggle: "<yellow>Clique </yellow><gray>pour activer/désactiver.</gray>"
+      left-click-to-edit: "<yellow>Clic gauche </yellow><gray>pour modifier.</gray>"
+      right-click-to-lock: "<yellow>Clic droit </yellow><gray>pour verrouiller.</gray>"
+      right-click-to-unlock: "<yellow>Clic droit </yellow><gray>pour déverrouiller.</gray>"
+      click-to-perform: "<yellow>Clique </yellow><gray>pour lancer.</gray>"
+      click-to-edit: "<yellow>Clique </yellow><gray>pour modifier.</gray>"
+      right-click-to-clear: "<yellow>Clic droit </yellow><gray>pour effacer.</gray>"
+      left-click-to-view: "<yellow>Clic gauche </yellow><gray>pour voir.</gray>"
+      left-click-to-purchase: "<yellow>Clic gauche </yellow><gray>pour acheter.</gray>"
+      left-click-to-activate: "<yellow>Clic gauche </yellow><gray>pour activer.</gray>"
+      left-click-to-deactivate: "<yellow>Clic gauche </yellow><gray>pour désactiver.</gray>"
+      right-click-to-view: "<yellow>Clic droit </yellow><gray>pour voir.</gray>"
+      right-click-to-purchase: "<yellow>Clic droit </yellow><gray>pour acheter.</gray>"
+      right-click-to-activate: "<yellow>Clic droit </yellow><gray>pour activer.</gray>"
+      right-click-to-deactivate: "<yellow>Clic droit </yellow><gray>pour désactiver.</gray>"
+      shift-click-to-view: "<yellow>Maj+clic </yellow><gray>pour voir.</gray>"
+      shift-click-to-purchase: "<yellow>Maj+clic </yellow><gray>pour acheter.</gray>"
+      shift-click-to-activate: "<yellow>Maj+clic </yellow><gray>pour activer.</gray>"
+      shift-click-to-deactivate: "<yellow>Maj+clic </yellow><gray>pour désactiver.</gray>"
+      shift-click-to-reset: "<yellow>Maj+clic </yellow><gray>pour réinitialiser.</gray>"
+      shift-left-click-to-set-height-range: "<yellow>Maj+clic gauche </yellow><gray>pour régler la plage de hauteur.</gray>"
     descriptions:
       generator:
         lore: |-
@@ -763,11 +862,11 @@ stone-generator:
           [requirements]
           [status]
         blocks:
-          title: "& 7 & l Blocs :"
-          value: "& 8 [matériau] - [#. ##]%"
+          title: "<gray><bold>Blocs :</bold></gray>"
+          value: "<dark_gray>[material] - [#.##] %</dark_gray>"
         treasures:
-          title: "& 7 & l Trésor :"
-          value: "& 8 [matériau] - [#. ####]%"
+          title: "<gray><bold>Trésors :</bold></gray>"
+          value: "<dark_gray>[material] - [#.####] %</dark_gray>"
         requirements:
           description: |-
             [biomes]
@@ -776,145 +875,136 @@ stone-generator:
             [block-count]
             [required-generators]
             [missing-permissions]
-          level: "& c & l Niveau requis : & r & c [nombre]"
-          permission-title: "& c & l Permissions manquantes:"
-          permission: "& c - [permission]"
-          biome-title: "& 7 & l Fonctionne dans:"
-          biome: "& 8 [biome]"
-          any: "& 7 & l Fonctionne dans les biomes & e & o all & r & 7 & l"
+          level: "<red><bold>Niveau requis : </bold></red><red>[number]</red>"
           phase: "<red><bold>Phase requise : </bold></red><red>[name]</red>"
-          block-count: "<red><bold>Blocs cassés requis: </bold></red><red>[number]</red>"
-          required-generators-title: "<red><bold>Générateurs requis:</bold></red>"
+          block-count: "<red><bold>Blocs cassés requis : </bold></red><red>[number]</red>"
+          required-generators-title: "<red><bold>Générateurs requis :</bold></red>"
           required-generator: "<red> -[generator]</red>"
+          permission-title: "<red><bold>Permissions manquantes :</bold></red>"
+          permission: "<red> -[permission]</red>"
+          biome-title: "<gray><bold>Fonctionne dans :</bold></gray>"
+          biome: "<dark_gray>[biome]</dark_gray>"
+          any: "<gray><bold>Fonctionne dans </bold></gray><bold><yellow><italic>tous </italic></yellow></bold><gray><bold>les biomes</bold></gray>"
         status:
-          locked: "& c verrouillé !"
-          undeployed: "& c non déployé !"
-          active: "& 2 actifs"
-          purchase-cost: "& e Coût d'achat: [nombre] $"
-          activation-cost: "& e Coût d’activation: [nombre] $"
+          locked: "<red>Verrouillé !</red>"
+          undeployed: "<red>Non déployé !</red>"
+          active: "<dark_green>Actif</dark_green>"
+          purchase-cost: "<yellow>Prix d'achat : [number] $</yellow>"
+          activation-cost: "<yellow>Coût d'activation : [number] $</yellow>"
         type:
-          title: "& 7 & l prend en charge :"
-          cobblestone: "& 8 générateurs Cobblestone"
-          stone: "& 8 générateurs de pierre"
-          basalt: "& 8 générateurs de basalte"
-          any: "& 7 & l Supports & générateurs e & o all & r & 7 & l"
-        height-range: '<gray>Fonctionne aux hauteurs : </gray><aqua>[min_height] </aqua><gray>à </gray><aqua>[max_height]</aqua>'
+          title: "<gray><bold>Compatible avec :</bold></gray>"
+          cobblestone: "<dark_gray>Générateurs de pierre</dark_gray>"
+          stone: "<dark_gray>Générateurs de roche</dark_gray>"
+          basalt: "<dark_gray>Générateurs de basalte</dark_gray>"
+          any: "<gray><bold>Compatible avec </bold></gray><bold><yellow><italic>tous </italic></yellow></bold><gray><bold>les générateurs</bold></gray>"
+        height-range: "<gray>Fonctionne entre les hauteurs </gray><aqua>[min_height] </aqua><gray>et </gray><aqua>[max_height]</aqua>"
       bundle-permission: |-
-        & 7 Autorisation qui doit être
-        & 7 attribué au joueur:
-        & 7 & o [mode de jeu] .stone-generator.bundle. [Id]
-      generators: "& 7 générateurs de bundle :"
-      generator-list: "& 7 - [générateur]"
-      selected: "& e sélectionné"
-      island-owner: l'île de [player]
-      unknown: inconnu
-      spawn-island: <yellow><bold>Île de spawn</bold></yellow>
+        <gray>Permission à donner
+        </gray><gray>au joueur :
+        </gray><gray><italic>[gamemode].stone-generator.bundle.[id]</italic></gray>
+      generators: "<gray>Générateurs du bundle : </gray>"
+      generator-list: "<gray>- [generator]</gray>"
+      selected: "<yellow>Sélectionné</yellow>"
+      island-owner: "Île de [player]"
+      spawn-island: "<yellow><bold>Île du spawn</bold></yellow>"
+      unknown: "inconnu"
   messages:
-    generator-loaded: "& a Generator & r '[generator]' & r & a est chargé dans le cache local."
-    bundle-loaded: "& un Bundle & r '[bundle]' & r & a est chargé dans le cache local."
-    generator-deactivated: "& 6 Le générateur '[generator]' & r & 6 est désactivé."
-    active-generators-reached: "& c Trop de générateurs sont activés. Essayez d'en désactiver certains avant d'en activer un nouveau."
-    generator-cannot-be-unlocked: "& c Le générateur & r '[générateur]' & r & c n'est pas déverrouillé."
-    generator-not-unlocked: "& c Le générateur & r '[générateur]' & r & c n'est pas déverrouillé."
-    generator-not-purchased: "& c Generator & r '[generator]' & r & c n'est pas acheté."
-    no-credits: "& c Pas assez de crédits pour activer le générateur. L'activation nécessite [number] crédits."
-    generator-activated: "& 6 Le générateur '[generator]' & r & 6 est activé."
-    generator-purchased: "& 6 Générateur '[generator]' & r & 6 est acheté."
-    generator-already-purchased: "& c Generator & r '[generator]' & r & c est déjà acheté."
-    island-level-not-reached: "& c Générateur & r '[générateur]' & r & c nécessite [nombre] niveau d'îlot."
-    missing-permission: "& c Générateur & r '[générateur]' & r & c nécessite la permission `[permission]`."
-    no-credits-buy: "& c Pas assez de crédits pour acheter un générateur. Ce générateur coûte [nombre] crédits."
-    import-count: "<yellow>Importation de [generator] nouveaux générateurs et de [bundle] nouveaux bundle.</yellow>"
-    start-downloading: "& e Démarrez le téléchargement de la bibliothèque."
-    generator-exhausted: <red>Le générateur </red> '[generator]' <red>a atteint sa limite de génération et est maintenant en recharge pendant [number] minute(s) supplémentaire(s).</red>
-    no-credits-bank: <red>Ton compte bancaire n'a pas assez de crédits pour activer le générateur. L'activation nécessite [number] crédits.</red>
-    no-credits-buy-bank: <red>Ton compte bancaire n'a pas assez de crédits. Ce générateur coûte [number] crédits.</red>
+    generator-loaded: "<green>Le générateur </green> '[generator]' <green> est chargé dans le cache local.</green>"
+    bundle-loaded: "<green>Le bundle </green> '[bundle]' <green> est chargé dans le cache local.</green>"
+    generator-deactivated: "<yellow>Le générateur </yellow> '[generator]' <yellow>est désactivé.</yellow>"
+    active-generators-reached: "<red>Trop de générateurs sont actifs. Désactive-en quelques-uns avant d'en activer un nouveau.</red>"
+    generator-cannot-be-unlocked: "<red>Le générateur </red> '[generator]' <red>n'est pas débloqué.</red>"
+    generator-not-unlocked: "<red>Le générateur </red> '[generator]' <red>n'est pas débloqué.</red>"
+    generator-not-purchased: "<red>Le générateur </red> '[generator]' <red>n'est pas acheté.</red>"
+    no-credits: "<red>Pas assez de crédits pour activer le générateur. L'activation coûte [number] crédits.</red>"
+    no-credits-bank: "<red>Ton compte en banque n'a pas assez de crédits pour activer le générateur. L'activation coûte [number] crédits.</red>"
+    generator-activated: "<yellow>Le générateur </yellow> '[generator]' <yellow>est activé.</yellow>"
+    generator-exhausted: "<red>Le générateur </red> '[generator]' <red>a atteint sa limite de génération et se recharge encore pendant [number] minute(s).</red>"
+    generator-purchased: "<yellow>Le générateur </yellow> '[generator]' <yellow>est acheté.</yellow>"
     generator-data-reset: "<yellow>Les données de générateurs de </yellow>[player]<yellow> ont été réinitialisées.</yellow>"
+    generator-already-purchased: "<red>Le générateur </red> '[generator]' <red>est déjà acheté.</red>"
+    island-level-not-reached: "<red>Le générateur </red> '[generator]' <red>nécessite le niveau d'île [number].</red>"
+    missing-permission: "<red>Le générateur </red> '[generator]' <red>nécessite la permission `[permission]`.</red>"
+    no-credits-buy: "<red>Pas assez de crédits pour acheter le générateur. Il coûte [number] crédits.</red>"
+    no-credits-buy-bank: "<red>Ton compte en banque n'a pas assez de crédits. Ce générateur coûte [number] crédits.</red>"
+    import-count: "<yellow>[generator] nouveaux générateurs et [bundle] nouveaux bundles importés.</yellow>"
+    start-downloading: "<yellow>Téléchargement de la bibliothèque lancé.</yellow>"
   errors:
-    no-generator-data: "& c Impossible de trouver des données de générateur valides"
-    no-island-data: "& c Les données de l'îlot sont introuvables."
-    no-bundle-data: "& c Impossible de trouver des données de bundle valides"
-    no-library-entries: "& c Impossible de trouver une entrée de bibliothèque!"
-    no-file: Fichier & c generatorTemplate.yml introuvable. Impossible d'effectuer l'importation.
-    no-load: "& c Impossible de charger le fichier `[file]`. Erreur lors de la lecture: [description]."
-    not-a-gamemode-world: "& c World '[world]' n'est pas un monde Addon Mode Jeu."
-    file-exist: "& c Le fichier «[fichier]» existe déjà. Choisissez un autre nom."
-    generator-tier-not-found: "& c Générateur avec l'ID '[generator]' & r & c introuvable dans [gamemode]."
-    no-generators-in-world: "& c Impossible de trouver un générateur dans [monde]"
-    could-not-remove-money: <red>Une erreur est survenue lors du retrait de l'argent.</red>
-    max-height-less-than-min: <red>La hauteur maximale ([max]) ne peut pas être inférieure à la hauteur minimale ([min]) !</red>
-    min-height-greater-than-max: <red>La hauteur minimale ([min]) ne peut pas être supérieure à la hauteur maximale ([max]) !</red>
+    no-generator-data: "<red>Impossible de trouver des données de générateur valides</red>"
+    no-island-data: "<red>Données de l'île introuvables.</red>"
+    no-bundle-data: "<red>Impossible de trouver des données de bundle valides</red>"
+    no-library-entries: "<red>Aucune entrée trouvée dans la bibliothèque !</red>"
+    no-file: "<red>Fichier `[file]` introuvable. Impossible d'importer.</red>"
+    no-load: "<red>Impossible de charger le fichier `[file]`. Erreur de lecture : [description].</red>"
+    not-a-gamemode-world: "<red>Le monde '[world]' n'est pas un monde d'addon de mode de jeu.</red>"
+    file-exist: "<red>Le fichier `[file]` existe déjà. Choisis un autre nom.</red>"
+    generator-tier-not-found: "<red>Générateur avec l'ID '[generator]' </red><red>introuvable dans [gamemode].</red>"
+    no-generators-in-world: "<red>Aucun générateur n'est disponible pour toi dans [world]</red>"
+    could-not-remove-money: "<red>Un problème est survenu pendant le retrait de l'argent.</red>"
+    min-height-greater-than-max: "<red>La hauteur minimale ([min]) ne peut pas être supérieure à la hauteur maximale ([max]) !</red>"
+    max-height-less-than-min: "<red>La hauteur maximale ([max]) ne peut pas être inférieure à la hauteur minimale ([min]) !</red>"
   conversations:
-    confirm-string: vrai, allumé, oui, confirmer, y, valide, correct
-    deny-string: faux, désactivé, non, refuser, n, invalide, incorrect
-    cancel-string: Annuler
-    exit-string: annuler, quitter, quitter
-    cancelled: "& c Conversation annulée !"
-    prefix: "& l & 6 [BentoBox] : & r"
-    numeric-only: "& c La [valeur] donnée n'est pas un nombre!"
-    not-valid-value: "& c Le nombre [valeur] donné n'est pas valide. Il doit être supérieur à [min] et inférieur à [max]!"
-    new-description: "& une nouvelle description:"
-    write-search: "& e Veuillez écrire une valeur de recherche. (écrivez 'annuler' pour quitter)"
-    search-updated: "& une valeur de recherche mise à jour."
-    confirm-island-data-deletion: "& e Confirme que tu souhaites supprimer toutes les données utilisateur de la base de données pour [mode de jeu]."
-    user-data-removed: "& un succès, toutes les données utilisateur pour [gamemode] ont été supprimées!"
-    confirm-generator-data-deletion: "& e Confirme que tu souhaites supprimer toutes les données du générateur de la base de données pour [mode de jeu]."
-    generator-data-removed: "& un succès, toutes les données du générateur pour [gamemode] ont été supprimées!"
-    exported-file-name: "& e Veuillez saisir un nom de fichier pour le fichier de base de données exporté. (écrivez 'annuler' pour quitter)"
-    database-export-completed: "& un succès, l'exportation de la base de données pour [monde] est terminée. Fichier [fichier] généré."
-    file-name-exist: "& c Un fichier avec le nom '[id]' existe. Impossible d'écraser."
-    write-name: "& e Veuillez saisir un nouveau nom dans le chat."
-    name-changed: "& un succès, le nom a été mis à jour."
-    write-description: "& e Veuillez saisir une nouvelle description dans le chat et «quitter» sur une ligne pour terminer."
-    description-changed: "& un succès, la description a été mise à jour."
-    new-object-created: "& a Success, un nouvel objet est créé dans [world]."
-    object-already-exists: "& c L'objet avec «[id]» est déjà défini en mode de jeu. Choisissez-en un autre."
-    confirm-deletion: "& e Confirme que tu souhaites supprimer [nombre] objets: ([valeur])"
-    data-removed: "<green>Succès, les données ont été supprimées !</green>"
-    input-number: "<yellow>Veuillez entrer un numéro dans le chat.</yellow>"
-    write-permissions: '<yellow>Veuillez entrer les autorisations requises, une par ligne dans le chat, et "quitter" sur une ligne seule pour terminer.</yellow>'
-    permissions-changed: "<green>Succès, les autorisations des générateurs ont été mises à jour.</green>"
-    confirm-data-replacement: "<yellow>Tu dois confirmer que tu souhaites remplacer tes générateurs actuels par de nouveaux.</yellow>"
-    new-generators-imported: "<green>Succès, nouveaux générateurs pour [gamemode] ont été importés.</green>"
-    click-text-to-purchase: "<yellow>Tu as déverrouillé </yellow> [generator]<yellow>! Clique ici pour l'acheter maintenant pour [number].</yellow>"
-    click-text-to-activate-vault: "<yellow>Tu as déverrouillé </yellow> [generator]<yellow>! Clique ici pour l'activer maintenant pour [number].</yellow>"
-    click-text-to-activate: "<yellow>Tu as déverrouillé </yellow> [generator]<yellow>! Clique ici pour l'activer maintenant.</yellow>"
-    input-max-height: <white>Entrez la hauteur maximale pour ce matériau (entre -64 et 320) :</white>
-    input-min-height: <white>Entrez la hauteur minimale pour ce matériau (entre -64 et 320) :</white>
-    confirm-generator-purchase: "<yellow>Merci de confirmer que tu veux acheter </yellow>[generator]<yellow> pour [number].</yellow>"
-    input-custom-block: "<yellow>Entrez dans le chat l'identifiant du bloc personnalisé, préfixé par son plugin : 'itemsadder:namespace:id', 'craftengine:namespace:id', 'oraxen:id' ou 'nexo:id'.</yellow>"
-    custom-block-invalid-prefix: "<red>'[block]' n'est pas un identifiant de bloc personnalisé valide. Utilisez 'itemsadder:', 'craftengine:', 'oraxen:' ou 'nexo:' suivi de l'identifiant du bloc.</red>"
-    custom-block-not-found: "<red>Le bloc personnalisé '[block]' est introuvable. Vérifiez que le plugin est installé et que l'identifiant est correct.</red>"
+    confirm-string: "vrai, activé, oui, confirmer, o, valide, correct"
+    deny-string: "faux, désactivé, non, refuser, n, invalide, incorrect"
+    cancel-string: "annuler"
+    exit-string: "annuler, sortir, quitter"
+    cancelled: "<red>Conversation annulée !</red>"
+    prefix: "<bold></bold><bold><gold>[BentoBox] : </gold></bold>"
+    numeric-only: "<red>[value] n'est pas un nombre !</red>"
+    not-valid-value: "<red>Le nombre [value] n'est pas valide. Il doit être plus grand que [min] et plus petit que [max] !</red>"
+    new-description: "<green>Nouvelle description :</green>"
+    write-search: "<yellow>Écris une valeur de recherche. (écris 'annuler' pour quitter)</yellow>"
+    search-updated: "<green>Valeur de recherche mise à jour.</green>"
+    confirm-island-data-deletion: "<yellow>Confirme que tu veux supprimer toutes les données des joueurs de la base de données pour [gamemode].</yellow>"
+    user-data-removed: "<green>C'est fait, toutes les données des joueurs de [gamemode] ont été supprimées !</green>"
+    confirm-generator-data-deletion: "<yellow>Confirme que tu veux supprimer toutes les données des générateurs de la base de données pour [gamemode].</yellow>"
+    generator-data-removed: "<green>C'est fait, toutes les données des générateurs de [gamemode] ont été supprimées !</green>"
+    exported-file-name: "<yellow>Entre un nom pour le fichier de base de données exporté. (écris 'annuler' pour quitter)</yellow>"
+    database-export-completed: "<green>C'est fait, l'export de la base de données de [world] est terminé. Le fichier a été créé dans le dossier de l'addon.</green>"
+    file-name-exist: "<red>Un fichier nommé '[id]' existe déjà. Impossible de l'écraser.</red>"
+    write-name: "<yellow>Entre un nouveau nom dans le chat.</yellow>"
+    name-changed: "<green>C'est fait, le nom a été mis à jour.</green>"
+    write-description: "<yellow>Entre une nouvelle description dans le chat, puis 'terminer' seul sur une ligne pour finir.</yellow>"
+    description-changed: "<green>C'est fait, la description a été mise à jour.</green>"
+    new-object-created: "<green>C'est fait, un nouvel objet a été créé dans [world].</green>"
+    object-already-exists: "<red>L'objet `[id]` existe déjà dans ce mode de jeu. Choisis-en un autre.</red>"
+    confirm-deletion: "<yellow>Confirme que tu veux supprimer [number] objet(s) : ([value])</yellow>"
+    data-removed: "<green>C'est fait, les données ont été supprimées !</green>"
+    input-number: "<yellow>Entre un nombre dans le chat.</yellow>"
+    write-permissions: "<yellow>Entre les permissions requises dans le chat, une par ligne, puis 'terminer' seul sur une ligne pour finir.</yellow>"
+    permissions-changed: "<green>C'est fait, les permissions du générateur ont été mises à jour.</green>"
+    confirm-generator-purchase: "<yellow>Confirme que tu veux acheter </yellow>[generator]<yellow> pour [number].</yellow>"
+    confirm-data-replacement: "<yellow>Confirme que tu veux remplacer tes générateurs actuels par les nouveaux.</yellow>"
+    new-generators-imported: "<green>C'est fait, les nouveaux générateurs de [gamemode] ont été importés.</green>"
+    click-text-to-purchase: "<yellow>Tu as débloqué </yellow> [generator]<yellow> ! Clique ici pour l'acheter maintenant pour [number].</yellow>"
+    click-text-to-activate-vault: "<yellow>Tu as débloqué </yellow> [generator]<yellow> ! Clique ici pour l'activer maintenant pour [number].</yellow>"
+    click-text-to-activate: "<yellow>Tu as débloqué </yellow> [generator]<yellow> ! Clique ici pour l'activer maintenant.</yellow>"
+    input-min-height: "<white>Entre la hauteur minimale de ce matériau (entre -64 et 320) :</white>"
+    input-max-height: "<white>Entre la hauteur maximale de ce matériau (entre -64 et 320) :</white>"
+    input-custom-block: "<yellow>Entre dans le chat l'ID du bloc personnalisé, précédé de son plugin : 'itemsadder:namespace:id', 'craftengine:namespace:id', 'oraxen:id' ou 'nexo:id'.</yellow>"
+    custom-block-invalid-prefix: "<red>'[block]' n'est pas un ID de bloc personnalisé valide. Utilise 'itemsadder:', 'craftengine:', 'oraxen:' ou 'nexo:' suivi de l'ID du bloc.</red>"
+    custom-block-not-found: "<red>Bloc personnalisé '[block]' introuvable. Vérifie que le plugin est installé et que l'ID est correct.</red>"
   materials:
-    cobblestone: Cobblestone
+    cobblestone: "Pierre"
     stone:
-      name: Stone
-      description: ''
+      name: "Roche"
+      description: ""
   biomes:
-    plains: Plaines
+    plains: "Plaines"
     flower_forest:
-      name: Forêt de fleurs
-      description: ''
+      name: "Forêt fleurie"
+      description: ""
 protection:
   flags:
     MAGIC_COBBLESTONE_GENERATOR:
-      name: Générateur magique
-      description: Basculer le générateur de pavés magiques
-      hint: "<yellow>Magic Generators est désactivé dans les réglages de l'île</yellow>"
+      name: "Générateur magique"
+      description: |-
+        <green>Active ou désactive
+        </green><green>tous les générateurs magiques
+        </green><green>sur toute l'île</green>
+      hint: "<yellow>Les générateurs magiques sont désactivés dans les paramètres de l'île</yellow>"
     MAGIC_COBBLESTONE_GENERATOR_PERMISSION:
-      name: Autorisations du générateur de pavés magiques
-      description: Changer qui peut activer et désactiver les générateurs
-stonegenerator:
-  commands:
-    level:
-      description: Affiche les drops de ton générateur de Cobble actuel.
-    alllevels:
-      description: Afficher les drops du générateur de Cobble pour tous les paliers.
-    main:
-      description: liste des commandes de Magic Cobblestone Generator.
-  messages:
-    material-chance: "<dark_green>   [name] - [value]%</dark_green>"
-    island-level: "<dark_green>Ton niveau d'île est de </dark_green><gold>[level]</gold><dark_green>!</dark_green>"
-    generator-tier: "<dark_green>[name] </dark_green><dark_green>(depuis [value] niveau de l'île).</dark_green>"
-  errors:
-    cannot-find-any-generators: "<red>Impossible de trouver un niveau de Magic Cobblestone Generator pour le monde actuel.</red>"
+      name: "Permissions du générateur magique"
+      description: |-
+        <green>Choisis qui peut activer
+        </green><green>et désactiver les générateurs</green>
